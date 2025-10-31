@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ post.title }}</title>
+</head>
+<body>
+    <h1>{{ post.title }}</h1>
+    <p><strong>Author:</strong> {{ post.author.name }}</p>
+    <p><strong>Date:</strong> {{ post.published_date }}</p>
+    <div>{{ post.content }}</div>
+    <h2>Comments</h2>
+    <ul>
+        {% for comment in post.comments.all %}
+            <li><strong>{{ comment.author_name }}</strong>: {{ comment.text }} ({{ comment.created_date }})</li>
+        {% empty %}
+            <li>No comments yet.</li>
+        {% endfor %}
+    </ul>
+    <h2>DEBUG: This is post_detail.html</h2>
+</body>
+</html>
